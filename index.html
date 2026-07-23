@@ -93,6 +93,8 @@
     let allData = {}
     let currentTab = 'work'
     let userId = null
+    let editingWorkId = null
+    let editingExtraId = null
 
     function esc(str) {
       const d = document.createElement('div')
@@ -180,21 +182,41 @@
       if (sorted.length) {
         html += '<div class="table-wrap"><table><thead><tr><th>Data</th><th>Od</th><th>Do</th><th>Notatka</th><th></th></tr></thead><tbody>'
         for (const w of sorted) {
-          html += `<tr><td>${esc(w.date)}</td><td>${esc(w.startTime)}</td><td>${esc(w.endTime)}</td><td>${esc(w.note)}</td><td><button class="btn btn-danger" onclick="removeItem('mmcars.work','${esc(w.id)}')">✕</button></td></tr>`
+          html += `<tr style="cursor:pointer" onclick="editWork('${esc(w.id)}')"><td>${esc(w.date)}</td><td>${esc(w.startTime)}</td><td>${esc(w.endTime)}</td><td>${esc(w.note)}</td><td><button class="btn btn-danger" onclick="event.stopPropagation();removeItem('mmcars.work','${esc(w.id)}')">✕</button></td></tr>`
         }
         html += '</tbody></table></div>'
       } else { html += '<div class="empty">Brak danych</div>' }
       html += `<div class="add-form">
-        <h2>Dodaj zmianę</h2>
+        <h2 id="w_form_title">${editingWorkId ? 'Edytuj zmianę' : 'Dodaj zmianę'}</h2>
         <div class="form-row"><div><label>Data</label><input type="date" id="w_date" value="${today()}"></div><div></div></div>
         <div class="form-row"><div><label>Od</label><input type="time" id="w_start" value="08:00"></div><div><label>Do</label><input type="time" id="w_end" value="16:00"></div></div>
         <label>Notatka</label><input id="w_note" placeholder="Opcjonalnie">
-        <div style="margin-top:12px"><button class="btn btn-success" onclick="addWork()">Dodaj</button></div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn btn-success" onclick="addWork()">${editingWorkId ? 'Zapisz zmiany' : 'Dodaj'}</button>
+          ${editingWorkId ? '<button class="btn" style="background:var(--surface2);color:var(--muted)" onclick="cancelEditWork()">Anuluj</button>' : ''}
+        </div>
       </div></div>`
       el.innerHTML = html
+      if (editingWorkId) {
+        const item = items.find(i => i.id === editingWorkId)
+        if (item) { v('w_date', item.date); v('w_start', item.startTime); v('w_end', item.endTime); v('w_note', item.note) }
+      }
     }
 
+    function editWork(id) { editingWorkId = id; renderTab() }
+    function cancelEditWork() { editingWorkId = null; renderTab() }
+
     async function addWork() {
+      if (editingWorkId) {
+        const items = allData['mmcars.work'] || []
+        const idx = items.findIndex(i => i.id === editingWorkId)
+        if (idx !== -1) { items[idx] = { id: editingWorkId, date: g('w_date'), startTime: g('w_start'), endTime: g('w_end'), note: g('w_note') } }
+        editingWorkId = null
+        await saveKey('mmcars.work')
+        toast('Zmiana zapisana')
+        renderTab()
+        return
+      }
       const entry = { id: genId(), date: g('w_date'), startTime: g('w_start'), endTime: g('w_end'), note: g('w_note') }
       if (!entry.date || !entry.startTime || !entry.endTime) return
       if (!allData['mmcars.work']) allData['mmcars.work'] = []
@@ -212,22 +234,42 @@
       if (sorted.length) {
         html += '<div class="table-wrap"><table><thead><tr><th>Data</th><th>Kwota</th><th>Pojazd</th><th>Pozycje</th><th></th></tr></thead><tbody>'
         for (const e of sorted) {
-          html += `<tr><td>${esc(e.date)}</td><td>${esc(String(e.amount))} zł</td><td>${esc(e.vehicle)}</td><td>${esc((e.items||[]).join(', '))}</td><td><button class="btn btn-danger" onclick="removeItem('mmcars.extras','${esc(e.id)}')">✕</button></td></tr>`
+          html += `<tr style="cursor:pointer" onclick="editExtra('${esc(e.id)}')"><td>${esc(e.date)}</td><td>${esc(String(e.amount))} zł</td><td>${esc(e.vehicle)}</td><td>${esc((e.items||[]).join(', '))}</td><td><button class="btn btn-danger" onclick="event.stopPropagation();removeItem('mmcars.extras','${esc(e.id)}')">✕</button></td></tr>`
         }
         html += '</tbody></table></div>'
       } else { html += '<div class="empty">Brak danych</div>' }
       html += `<div class="add-form">
-        <h2>Dodaj dodatek</h2>
+        <h2>${editingExtraId ? 'Edytuj dodatek' : 'Dodaj dodatek'}</h2>
         <div class="form-row"><div><label>Data</label><input type="date" id="e_date" value="${today()}"></div><div><label>Kwota (zł)</label><input type="number" id="e_amount" placeholder="0"></div></div>
         <label>Pojazd</label><input id="e_vehicle" placeholder="Opcjonalnie">
         <label>Pozycje (oddziel przecinkiem)</label><input id="e_items" placeholder="np. mycie ZEW, mycie WEW">
         <label>Notatka</label><input id="e_note" placeholder="Opcjonalnie">
-        <div style="margin-top:12px"><button class="btn btn-success" onclick="addExtra()">Dodaj</button></div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn btn-success" onclick="addExtra()">${editingExtraId ? 'Zapisz zmiany' : 'Dodaj'}</button>
+          ${editingExtraId ? '<button class="btn" style="background:var(--surface2);color:var(--muted)" onclick="cancelEditExtra()">Anuluj</button>' : ''}
+        </div>
       </div></div>`
       el.innerHTML = html
+      if (editingExtraId) {
+        const item = items.find(i => i.id === editingExtraId)
+        if (item) { v('e_date', item.date); v('e_amount', item.amount); v('e_vehicle', item.vehicle || ''); v('e_items', (item.items||[]).join(', ')); v('e_note', item.note) }
+      }
     }
 
+    function editExtra(id) { editingExtraId = id; renderTab() }
+    function cancelEditExtra() { editingExtraId = null; renderTab() }
+
     async function addExtra() {
+      if (editingExtraId) {
+        const items = allData['mmcars.extras'] || []
+        const idx = items.findIndex(i => i.id === editingExtraId)
+        if (idx !== -1) { items[idx] = { id: editingExtraId, date: g('e_date'), amount: Number(g('e_amount')) || 0, vehicle: g('e_vehicle') || null, photo: items[idx].photo, items: g('e_items').split(',').map(s=>s.trim()).filter(Boolean), note: g('e_note') } }
+        editingExtraId = null
+        await saveKey('mmcars.extras')
+        toast('Dodatek zapisany')
+        renderTab()
+        return
+      }
       const entry = { id: genId(), date: g('e_date'), amount: Number(g('e_amount')) || 0, vehicle: g('e_vehicle') || null, photo: null, items: g('e_items').split(',').map(s=>s.trim()).filter(Boolean), note: g('e_note') }
       if (!entry.date) return
       if (!allData['mmcars.extras']) allData['mmcars.extras'] = []
@@ -355,6 +397,7 @@
     }
 
     function g(id) { return (document.getElementById(id)?.value ?? '').trim() }
+    function v(id, val) { const el = document.getElementById(id); if (el) el.value = val ?? '' }
     function today() { return new Date().toISOString().slice(0, 10) }
 
     init()
