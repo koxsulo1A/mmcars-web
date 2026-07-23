@@ -9,93 +9,80 @@
     :root {
       --bg: #0a0a0a; --surface: #1a1a1a; --surface2: #252525;
       --text: #f5f5f5; --muted: #888; --accent: #3b82f6; --accent-hover: #2563eb;
-      --danger: #ef4444; --border: #333; --radius: 12px;
+      --danger: #ef4444; --success: #22c55e; --border: #333; --radius: 12px;
       --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
     body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; }
-    .container { max-width: 600px; margin: 0 auto; padding: 24px 16px; }
+    .container { max-width: 700px; margin: 0 auto; padding: 24px 16px; }
     h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
-    .subtitle { color: var(--muted); margin-bottom: 32px; }
+    .subtitle { color: var(--muted); margin-bottom: 32px; font-size: 14px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
-    .card h2 { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--muted); }
-    .field { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
-    .field:last-child { border-bottom: none; }
-    .field-label { color: var(--muted); font-size: 14px; }
-    .field-value { font-weight: 600; font-size: 14px; }
-    .btn { display: block; width: 100%; padding: 14px; border: none; border-radius: var(--radius); font-size: 16px; font-weight: 600; cursor: pointer; font-family: var(--font); margin-bottom: 8px; }
+    .card h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; color: var(--muted); }
+    .btn { display: inline-block; padding: 10px 18px; border: none; border-radius: var(--radius); font-size: 14px; font-weight: 600; cursor: pointer; font-family: var(--font); }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
-    .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+    .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); padding: 6px 12px; font-size: 12px; }
     .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-block { display: block; width: 100%; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    input[type="email"], input[type="password"] {
-      width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius);
-      background: var(--surface2); color: var(--text); font-size: 16px; font-family: var(--font); margin-bottom: 12px;
-    }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); color: var(--text); font-size: 14px; font-family: var(--font); }
     input::placeholder { color: var(--muted); }
-    label { display: block; font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
-    .status { text-align: center; padding: 12px; color: var(--muted); font-size: 14px; }
-    .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-    .badge-green { background: #16a34a22; color: #4ade80; }
-    .table { width: 100%; border-collapse: collapse; }
-    .table th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 8px 4px; border-bottom: 1px solid var(--border); }
-    .table td { padding: 10px 4px; border-bottom: 1px solid var(--border); font-size: 14px; }
-    .tabs { display: flex; gap: 4px; margin-bottom: 16px; background: var(--surface); border-radius: var(--radius); padding: 4px; }
-    .tab { flex: 1; padding: 10px; text-align: center; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); border: none; background: transparent; font-family: var(--font); }
+    label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; margin-top: 10px; }
+    label:first-child { margin-top: 0; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 11px; color: var(--muted); font-weight: 600; padding: 8px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 6px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: top; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 16px; background: var(--surface); border-radius: var(--radius); padding: 4px; flex-wrap: wrap; }
+    .tab { flex: 1; padding: 10px 6px; text-align: center; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); border: none; background: transparent; font-family: var(--font); min-width: 60px; }
     .tab.active { background: var(--accent); color: #fff; }
     .empty { text-align: center; padding: 40px 20px; color: var(--muted); }
-    .sync-bar { display: flex; gap: 8px; margin-bottom: 16px; }
-    .sync-bar .btn { margin-bottom: 0; }
     #app { display: none; }
-    .loader { text-align: center; padding: 60px; color: var(--muted); }
+    .add-form { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--success); color: #fff; padding: 10px 24px; border-radius: var(--radius); font-size: 14px; font-weight: 600; z-index: 100; display: none; }
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="container">
     <div id="auth">
       <h1>🚗 MMCars</h1>
-      <p class="subtitle">Zaloguj się, żeby zobaczyć dane z aplikacji</p>
+      <p class="subtitle">Zaloguj się, żeby zobaczyć i edytować dane z aplikacji</p>
       <div class="card">
         <label>E-mail</label>
         <input type="email" id="email" placeholder="email@example.com" />
         <label>Hasło</label>
         <input type="password" id="password" placeholder="Hasło" />
-        <button class="btn btn-primary" id="loginBtn" onclick="handleLogin()">Zaloguj się</button>
-        <p id="authError" style="color: var(--danger); font-size: 14px; text-align: center; margin-top: 8px;"></p>
+        <div style="margin-top:16px">
+          <button class="btn btn-primary btn-block" id="loginBtn" onclick="handleLogin()">Zaloguj się</button>
+        </div>
+        <p id="authError" style="color: var(--danger); font-size: 13px; text-align: center; margin-top: 8px;"></p>
       </div>
     </div>
 
     <div id="app">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
         <h1>🚗 MMCars</h1>
-        <button class="btn btn-danger" style="width: auto; padding: 8px 16px; font-size: 13px;" onclick="handleLogout()">Wyloguj</button>
+        <button class="btn btn-danger" onclick="handleLogout()">Wyloguj</button>
       </div>
       <p class="subtitle" id="userEmail"></p>
 
-      <div class="sync-bar">
-        <button class="btn btn-primary" onclick="loadData()" id="refreshBtn">⬇️ Odśwież dane</button>
-      </div>
-
       <div class="tabs">
-        <button class="tab active" data-tab="work" onclick="switchTab('work', this)">Praca</button>
-        <button class="tab" data-tab="extras" onclick="switchTab('extras', this)">Dodatki</button>
-        <button class="tab" data-tab="opinions" onclick="switchTab('opinions', this)">Opinie</button>
-        <button class="tab" data-tab="insurance" onclick="switchTab('insurance', this)">Ubezp.</button>
+        <button class="tab active" onclick="switchTab('work', this)">Praca</button>
+        <button class="tab" onclick="switchTab('extras', this)">Dodatki</button>
+        <button class="tab" onclick="switchTab('opinions', this)">Opinie</button>
+        <button class="tab" onclick="switchTab('insurance', this)">Ubezp.</button>
+        <button class="tab" onclick="switchTab('profile', this)">Profil</button>
+        <button class="tab" onclick="switchTab('rates', this)">Stawki</button>
       </div>
 
       <div id="content"></div>
-
-      <div class="card" id="profileCard" style="margin-top: 16px;">
-        <h2>👤 Profil</h2>
-        <div id="profileContent"></div>
-      </div>
-
-      <div class="card" id="ratesCard">
-        <h2>💰 Stawki</h2>
-        <div id="ratesContent"></div>
-      </div>
     </div>
   </div>
+
+  <div class="toast" id="toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script>
@@ -105,13 +92,31 @@
 
     let allData = {}
     let currentTab = 'work'
+    let userId = null
+
+    function esc(str) {
+      const d = document.createElement('div')
+      d.textContent = str ?? ''
+      return d.innerHTML
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast')
+      el.textContent = msg
+      el.style.display = 'block'
+      setTimeout(() => { el.style.display = 'none' }, 2000)
+    }
+
+    function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7) }
+
+    async function saveKey(key) {
+      const value = JSON.stringify(allData[key])
+      await sb.from('user_data').upsert({ user_id: userId, key, value }, { onConflict: 'user_id,key' })
+    }
 
     async function init() {
       const { data: { session } } = await sb.auth.getSession()
-      if (session) {
-        showApp(session.user)
-        await loadData()
-      }
+      if (session) { showApp(session.user); await loadData() }
     }
 
     async function handleLogin() {
@@ -119,12 +124,8 @@
       const pass = document.getElementById('password').value
       const errEl = document.getElementById('authError')
       errEl.textContent = ''
-
       const { data, error } = await sb.auth.signInWithPassword({ email, password: pass })
-      if (error) {
-        errEl.textContent = error.message
-        return
-      }
+      if (error) { errEl.textContent = error.message; return }
       showApp(data.user)
       await loadData()
     }
@@ -136,31 +137,20 @@
     }
 
     function showApp(user) {
+      userId = user.id
       document.getElementById('auth').style.display = 'none'
       document.getElementById('app').style.display = 'block'
       document.getElementById('userEmail').textContent = user.email
     }
 
     async function loadData() {
-      const btn = document.getElementById('refreshBtn')
-      btn.disabled = true
-      btn.textContent = '⏳ Ładowanie...'
-
-      const { data: { user } } = await sb.auth.getUser()
-      const { data, error } = await sb.from('user_data').select('key, value').eq('user_id', user.id)
-
-      if (error) { alert(error.message); btn.disabled = false; btn.textContent = '⬇️ Odśwież dane'; return }
-
+      const { data, error } = await sb.from('user_data').select('key, value').eq('user_id', userId)
+      if (error) { alert(error.message); return }
       allData = {}
       for (const row of data) {
         try { allData[row.key] = JSON.parse(row.value) } catch { allData[row.key] = row.value }
       }
-
       renderTab()
-      renderProfile()
-      renderRates()
-      btn.disabled = false
-      btn.textContent = '⬇️ Odśwież dane'
     }
 
     function switchTab(tab, el) {
@@ -177,62 +167,195 @@
         case 'extras': return renderExtras(el)
         case 'opinions': return renderOpinions(el)
         case 'insurance': return renderInsurance(el)
+        case 'profile': return renderProfile(el)
+        case 'rates': return renderRates(el)
       }
     }
 
+    // ─── PRACA ───
     function renderWork(el) {
       const items = allData['mmcars.work'] || []
-      if (!items.length) { el.innerHTML = '<div class="empty">Brak danych o pracy</div>'; return }
       const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date))
-      el.innerHTML = '<div class="card"><h2>📋 Godziny pracy</h2><table class="table"><thead><tr><th>Data</th><th>Od</th><th>Do</th><th>Notatka</th></tr></thead><tbody>' +
-        sorted.map(w => `<tr><td>${w.date}</td><td>${w.startTime}</td><td>${w.endTime}</td><td>${w.note || '—'}</td></tr>`).join('') +
-        '</tbody></table></div>'
+      let html = '<div class="card"><h2>📋 Godziny pracy</h2>'
+      if (sorted.length) {
+        html += '<div class="table-wrap"><table><thead><tr><th>Data</th><th>Od</th><th>Do</th><th>Notatka</th><th></th></tr></thead><tbody>'
+        for (const w of sorted) {
+          html += `<tr><td>${esc(w.date)}</td><td>${esc(w.startTime)}</td><td>${esc(w.endTime)}</td><td>${esc(w.note)}</td><td><button class="btn btn-danger" onclick="removeItem('mmcars.work','${esc(w.id)}')">✕</button></td></tr>`
+        }
+        html += '</tbody></table></div>'
+      } else { html += '<div class="empty">Brak danych</div>' }
+      html += `<div class="add-form">
+        <h2>Dodaj zmianę</h2>
+        <div class="form-row"><div><label>Data</label><input type="date" id="w_date" value="${today()}"></div><div></div></div>
+        <div class="form-row"><div><label>Od</label><input type="time" id="w_start" value="08:00"></div><div><label>Do</label><input type="time" id="w_end" value="16:00"></div></div>
+        <label>Notatka</label><input id="w_note" placeholder="Opcjonalnie">
+        <div style="margin-top:12px"><button class="btn btn-success" onclick="addWork()">Dodaj</button></div>
+      </div></div>`
+      el.innerHTML = html
     }
 
+    async function addWork() {
+      const entry = { id: genId(), date: g('w_date'), startTime: g('w_start'), endTime: g('w_end'), note: g('w_note') }
+      if (!entry.date || !entry.startTime || !entry.endTime) return
+      if (!allData['mmcars.work']) allData['mmcars.work'] = []
+      allData['mmcars.work'].push(entry)
+      await saveKey('mmcars.work')
+      toast('Dodano zmianę')
+      renderTab()
+    }
+
+    // ─── DODATKI ───
     function renderExtras(el) {
       const items = allData['mmcars.extras'] || []
-      if (!items.length) { el.innerHTML = '<div class="empty">Brak dodatków</div>'; return }
       const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date))
-      el.innerHTML = '<div class="card"><h2>💸 Dodatki</h2><table class="table"><thead><tr><th>Data</th><th>Kwota</th><th>Pojazd</th><th>Pozycje</th></tr></thead><tbody>' +
-        sorted.map(e => `<tr><td>${e.date}</td><td>${e.amount} zł</td><td>${e.vehicle || '—'}</td><td>${(e.items || []).join(', ') || '—'}</td></tr>`).join('') +
-        '</tbody></table></div>'
+      let html = '<div class="card"><h2>💸 Dodatki</h2>'
+      if (sorted.length) {
+        html += '<div class="table-wrap"><table><thead><tr><th>Data</th><th>Kwota</th><th>Pojazd</th><th>Pozycje</th><th></th></tr></thead><tbody>'
+        for (const e of sorted) {
+          html += `<tr><td>${esc(e.date)}</td><td>${esc(String(e.amount))} zł</td><td>${esc(e.vehicle)}</td><td>${esc((e.items||[]).join(', '))}</td><td><button class="btn btn-danger" onclick="removeItem('mmcars.extras','${esc(e.id)}')">✕</button></td></tr>`
+        }
+        html += '</tbody></table></div>'
+      } else { html += '<div class="empty">Brak danych</div>' }
+      html += `<div class="add-form">
+        <h2>Dodaj dodatek</h2>
+        <div class="form-row"><div><label>Data</label><input type="date" id="e_date" value="${today()}"></div><div><label>Kwota (zł)</label><input type="number" id="e_amount" placeholder="0"></div></div>
+        <label>Pojazd</label><input id="e_vehicle" placeholder="Opcjonalnie">
+        <label>Pozycje (oddziel przecinkiem)</label><input id="e_items" placeholder="np. mycie ZEW, mycie WEW">
+        <label>Notatka</label><input id="e_note" placeholder="Opcjonalnie">
+        <div style="margin-top:12px"><button class="btn btn-success" onclick="addExtra()">Dodaj</button></div>
+      </div></div>`
+      el.innerHTML = html
     }
 
+    async function addExtra() {
+      const entry = { id: genId(), date: g('e_date'), amount: Number(g('e_amount')) || 0, vehicle: g('e_vehicle') || null, photo: null, items: g('e_items').split(',').map(s=>s.trim()).filter(Boolean), note: g('e_note') }
+      if (!entry.date) return
+      if (!allData['mmcars.extras']) allData['mmcars.extras'] = []
+      allData['mmcars.extras'].push(entry)
+      await saveKey('mmcars.extras')
+      toast('Dodano dodatek')
+      renderTab()
+    }
+
+    // ─── OPINIE ───
     function renderOpinions(el) {
       const items = allData['mmcars.opinions'] || []
-      if (!items.length) { el.innerHTML = '<div class="empty">Brak opinii</div>'; return }
       const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date))
-      el.innerHTML = '<div class="card"><h2>⭐ Opinie</h2><table class="table"><thead><tr><th>Data</th><th>Autor</th><th>Treść</th></tr></thead><tbody>' +
-        sorted.map(o => `<tr><td>${o.date}</td><td>${o.author}</td><td>${o.content}</td></tr>`).join('') +
-        '</tbody></table></div>'
+      let html = '<div class="card"><h2>⭐ Opinie</h2>'
+      if (sorted.length) {
+        html += '<div class="table-wrap"><table><thead><tr><th>Data</th><th>Autor</th><th>Treść</th><th></th></tr></thead><tbody>'
+        for (const o of sorted) {
+          html += `<tr><td>${esc(o.date)}</td><td>${esc(o.author)}</td><td>${esc(o.content)}</td><td><button class="btn btn-danger" onclick="removeItem('mmcars.opinions','${esc(o.id)}')">✕</button></td></tr>`
+        }
+        html += '</tbody></table></div>'
+      } else { html += '<div class="empty">Brak danych</div>' }
+      html += `<div class="add-form">
+        <h2>Dodaj opinię</h2>
+        <div class="form-row"><div><label>Data</label><input type="date" id="o_date" value="${today()}"></div><div><label>Autor</label><input id="o_author" placeholder="Imię klienta"></div></div>
+        <label>Treść</label><input id="o_content" placeholder="Treść opinii">
+        <div style="margin-top:12px"><button class="btn btn-success" onclick="addOpinion()">Dodaj</button></div>
+      </div></div>`
+      el.innerHTML = html
     }
 
+    async function addOpinion() {
+      const entry = { id: genId(), date: g('o_date'), author: g('o_author'), content: g('o_content') }
+      if (!entry.date || !entry.author) return
+      if (!allData['mmcars.opinions']) allData['mmcars.opinions'] = []
+      allData['mmcars.opinions'].push(entry)
+      await saveKey('mmcars.opinions')
+      toast('Dodano opinię')
+      renderTab()
+    }
+
+    // ─── UBEZPIECZENIA ───
     function renderInsurance(el) {
       const items = allData['mmcars.insurance'] || []
-      if (!items.length) { el.innerHTML = '<div class="empty">Brak ubezpieczeń</div>'; return }
-      el.innerHTML = '<div class="card"><h2>🛡️ Ubezpieczenia</h2><table class="table"><thead><tr><th>Pojazd</th><th>Ubezpieczyciel</th><th>Nr polisy</th><th>Ważna do</th></tr></thead><tbody>' +
-        items.map(i => `<tr><td>${i.vehicle}</td><td>${i.insurer}</td><td>${i.policyNumber}</td><td>${i.validUntil}</td></tr>`).join('') +
-        '</tbody></table></div>'
+      let html = '<div class="card"><h2>🛡️ Ubezpieczenia</h2>'
+      if (items.length) {
+        html += '<div class="table-wrap"><table><thead><tr><th>Pojazd</th><th>Ubezpieczyciel</th><th>Nr polisy</th><th>Ważna do</th><th></th></tr></thead><tbody>'
+        for (const i of items) {
+          html += `<tr><td>${esc(i.vehicle)}</td><td>${esc(i.insurer)}</td><td>${esc(i.policyNumber)}</td><td>${esc(i.validUntil)}</td><td><button class="btn btn-danger" onclick="removeItem('mmcars.insurance','${esc(i.id)}')">✕</button></td></tr>`
+        }
+        html += '</tbody></table></div>'
+      } else { html += '<div class="empty">Brak danych</div>' }
+      html += `<div class="add-form">
+        <h2>Dodaj ubezpieczenie</h2>
+        <div class="form-row"><div><label>Pojazd</label><input id="i_vehicle" placeholder="np. Toyota Corolla"></div><div><label>Ubezpieczyciel</label><input id="i_insurer" placeholder="np. PZU"></div></div>
+        <div class="form-row"><div><label>Nr polisy</label><input id="i_policy" placeholder="Numer"></div><div><label>Ważna do</label><input type="date" id="i_until"></div></div>
+        <label>Notatka</label><input id="i_note" placeholder="Opcjonalnie">
+        <div style="margin-top:12px"><button class="btn btn-success" onclick="addInsurance()">Dodaj</button></div>
+      </div></div>`
+      el.innerHTML = html
     }
 
-    function renderProfile() {
-      const profile = allData['mmcars.profile'] || {}
-      document.getElementById('profileContent').innerHTML =
-        `<div class="field"><span class="field-label">Imię</span><span class="field-value">${profile.firstName || '—'}</span></div>` +
-        `<div class="field"><span class="field-label">Nazwisko</span><span class="field-value">${profile.lastName || '—'}</span></div>`
+    async function addInsurance() {
+      const entry = { id: genId(), vehicle: g('i_vehicle'), insurer: g('i_insurer'), policyNumber: g('i_policy'), validUntil: g('i_until'), note: g('i_note') }
+      if (!entry.vehicle || !entry.insurer) return
+      if (!allData['mmcars.insurance']) allData['mmcars.insurance'] = []
+      allData['mmcars.insurance'].push(entry)
+      await saveKey('mmcars.insurance')
+      toast('Dodano ubezpieczenie')
+      renderTab()
     }
 
-    function renderRates() {
+    // ─── PROFIL ───
+    function renderProfile(el) {
+      const p = allData['mmcars.profile'] || { firstName: '', lastName: '' }
+      el.innerHTML = `<div class="card"><h2>👤 Profil</h2>
+        <label>Imię</label><input id="p_first" value="${esc(p.firstName)}" placeholder="Imię">
+        <label>Nazwisko</label><input id="p_last" value="${esc(p.lastName)}" placeholder="Nazwisko">
+        <div style="margin-top:12px"><button class="btn btn-success" onclick="saveProfile()">Zapisz</button></div>
+      </div>`
+    }
+
+    async function saveProfile() {
+      allData['mmcars.profile'] = { firstName: g('p_first'), lastName: g('p_last') }
+      await saveKey('mmcars.profile')
+      toast('Profil zapisany')
+    }
+
+    // ─── STAWKI ───
+    function renderRates(el) {
       const rates = allData['mmcars.rates'] || {}
-      const hourly = allData['mmcars.hourlyRate'] || '—'
-      const opinion = allData['mmcars.opinionRate'] || '—'
-      let html = `<div class="field"><span class="field-label">Stawka godzinowa</span><span class="field-value">${hourly} zł/h</span></div>`
-      html += `<div class="field"><span class="field-label">Stawka za opinię</span><span class="field-value">${opinion} zł</span></div>`
-      for (const [k, v] of Object.entries(rates)) {
-        html += `<div class="field"><span class="field-label">${k}</span><span class="field-value">${v} zł</span></div>`
+      const hourly = allData['mmcars.hourlyRate'] ?? 31.4
+      const opinion = allData['mmcars.opinionRate'] ?? 30
+      let html = `<div class="card"><h2>💰 Stawki</h2>
+        <label>Stawka godzinowa (zł/h)</label><input type="number" id="r_hourly" value="${hourly}" step="0.1">
+        <label>Stawka za opinię (zł)</label><input type="number" id="r_opinion" value="${opinion}" step="0.1">`
+      for (const k of Object.keys(rates)) {
+        html += `<label>${esc(k)} (zł)</label><input type="number" id="r_${k.replace(/\s/g,'_')}" value="${rates[k]}" step="0.1">`
       }
-      document.getElementById('ratesContent').innerHTML = html
+      html += `<div style="margin-top:12px"><button class="btn btn-success" onclick="saveRates()">Zapisz</button></div></div>`
+      el.innerHTML = html
     }
+
+    async function saveRates() {
+      allData['mmcars.hourlyRate'] = Number(g('r_hourly')) || 0
+      allData['mmcars.opinionRate'] = Number(g('r_opinion')) || 0
+      const rates = allData['mmcars.rates'] || {}
+      for (const k of Object.keys(rates)) {
+        const inp = document.getElementById('r_' + k.replace(/\s/g, '_'))
+        if (inp) rates[k] = Number(inp.value) || 0
+      }
+      allData['mmcars.rates'] = rates
+      await saveKey('mmcars.hourlyRate')
+      await saveKey('mmcars.opinionRate')
+      await saveKey('mmcars.rates')
+      toast('Stawki zapisane')
+    }
+
+    // ─── HELPERS ───
+    async function removeItem(key, id) {
+      if (!confirm('Na pewno usunąć?')) return
+      allData[key] = (allData[key] || []).filter(i => i.id !== id)
+      await saveKey(key)
+      toast('Usunięto')
+      renderTab()
+    }
+
+    function g(id) { return (document.getElementById(id)?.value ?? '').trim() }
+    function today() { return new Date().toISOString().slice(0, 10) }
 
     init()
   </script>
