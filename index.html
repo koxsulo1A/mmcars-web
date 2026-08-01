@@ -407,6 +407,7 @@
         const items = allData['mmcars.work'] || [];
         const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
         csvContent += "Data;Godziny;Suma godzin;Notatka\n";
+        let totalMinutesAll = 0;
         sorted.forEach(w => {
           const hours = `${w.startTime} - ${w.endTime}`;
           let totalHoursStr = '';
@@ -415,6 +416,7 @@
             const [eh, em] = w.endTime.split(':').map(Number);
             let diffMin = (eh * 60 + em) - (sh * 60 + sm);
             if (diffMin < 0) diffMin += 24 * 60;
+            totalMinutesAll += diffMin;
             const th = Math.floor(diffMin / 60);
             const tm = diffMin % 60;
             totalHoursStr = `${th}:${tm.toString().padStart(2, '0')}`;
@@ -422,6 +424,9 @@
           const note = w.note ? w.note.replace(/"/g, '""') : '';
           csvContent += `"${w.date}";"${hours}";"${totalHoursStr}";"${note}"\n`;
         });
+        const totalH = Math.floor(totalMinutesAll / 60);
+        const totalM = totalMinutesAll % 60;
+        csvContent += `"Podsumowanie";;"${totalH}:${totalM.toString().padStart(2, '0')}";""\n`;
       } else if (type === 'extras') {
         const items = allData['mmcars.extras'] || [];
         const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
