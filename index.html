@@ -85,6 +85,7 @@
   <div class="toast" id="toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
   <script>
     const SUPABASE_URL = 'https://pipzimmongpnnfipzkec.supabase.co'
     const SUPABASE_KEY = 'sb_publishable_dh0n20zWODhpoCUKAgCI7g_ieAvlF2S'
@@ -178,7 +179,7 @@
     function renderWork(el) {
       const items = allData['mmcars.work'] || []
       const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date))
-      let html = '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><h2>📋 Godziny pracy</h2><button class="btn btn-primary" style="padding:6px 10px;font-size:12px;" onclick="exportToExcel(\'work\')">Eksport (Excel)</button></div>'
+      let html = '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><h2>📋 Godziny pracy</h2><button class="btn btn-primary" style="padding:6px 10px;font-size:12px;" onclick="exportToExcel()">Eksport (Excel)</button></div>'
       if (sorted.length) {
         html += '<div class="table-wrap"><table><thead><tr><th>Data</th><th>Od</th><th>Do</th><th>Notatka</th><th></th></tr></thead><tbody>'
         for (const w of sorted) {
@@ -230,7 +231,7 @@
     function renderExtras(el) {
       const items = allData['mmcars.extras'] || []
       const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date))
-      let html = '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><h2>💸 Dodatki</h2><button class="btn btn-primary" style="padding:6px 10px;font-size:12px;" onclick="exportToExcel(\'extras\')">Eksport (Excel)</button></div>'
+      let html = '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><h2>💸 Dodatki</h2><button class="btn btn-primary" style="padding:6px 10px;font-size:12px;" onclick="exportToExcel()">Eksport (Excel)</button></div>'
       if (sorted.length) {
         html += '<div class="table-wrap"><table><thead><tr><th>Data</th><th>Kwota</th><th>Pojazd</th><th>Pozycje</th><th></th></tr></thead><tbody>'
         for (const e of sorted) {
@@ -400,52 +401,50 @@
     function v(id, val) { const el = document.getElementById(id); if (el) el.value = val ?? '' }
     function today() { return new Date().toISOString().slice(0, 10) }
 
-    function exportToExcel(type) {
-      let csvContent = "\uFEFF"; // BOM
+    function exportToExcel() {
+      const wb = XLSX.utils.book_new();
+
+      const workData = [["Data", "Godziny", "Suma godzin", "Notatka"]];
+      const itemsWork = allData['mmcars.work'] || [];
+      const sortedWork = [...itemsWork].sort((a, b) => b.date.localeCompare(a.date));
+      let totalMinutesAll = 0;
       
-      if (type === 'work') {
-        const items = allData['mmcars.work'] || [];
-        const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
-        csvContent += "Data;Godziny;Suma godzin;Notatka\n";
-        let totalMinutesAll = 0;
-        sorted.forEach(w => {
-          const hours = `${w.startTime} - ${w.endTime}`;
-          let totalHoursStr = '';
-          if (w.startTime && w.endTime) {
-            const [sh, sm] = w.startTime.split(':').map(Number);
-            const [eh, em] = w.endTime.split(':').map(Number);
-            let diffMin = (eh * 60 + em) - (sh * 60 + sm);
-            if (diffMin < 0) diffMin += 24 * 60;
-            totalMinutesAll += diffMin;
-            const th = Math.floor(diffMin / 60);
-            const tm = diffMin % 60;
-            totalHoursStr = `${th}:${tm.toString().padStart(2, '0')}`;
-          }
-          const note = w.note ? w.note.replace(/"/g, '""') : '';
-          csvContent += `"${w.date}";"${hours}";"${totalHoursStr}";"${note}"\n`;
-        });
-        const totalH = Math.floor(totalMinutesAll / 60);
-        const totalM = totalMinutesAll % 60;
-        csvContent += `"Podsumowanie";;"${totalH}:${totalM.toString().padStart(2, '0')}";""\n`;
-      } else if (type === 'extras') {
-        const items = allData['mmcars.extras'] || [];
-        const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
-        csvContent += "Data;Typ dodatku;Kwota;Notatka\n";
-        sorted.forEach(e => {
-          let typeStr = (e.items || []).join(', ');
-          if (e.vehicle) typeStr += ` (${e.vehicle})`;
-          const note = e.note ? e.note.replace(/"/g, '""') : '';
-          csvContent += `"${e.date}";"${typeStr.replace(/"/g, '""')}";"${e.amount}";"${note}"\n`;
-        });
-      }
+      sortedWork.forEach(w => {
+        const hours = `${w.startTime} - ${w.endTime}`;
+        let totalHoursStr = '';
+        if (w.startTime && w.endTime) {
+          const [sh, sm] = w.startTime.split(':').map(Number);
+          const [eh, em] = w.endTime.split(':').map(Number);
+          let diffMin = (eh * 60 + em) - (sh * 60 + sm);
+          if (diffMin < 0) diffMin += 24 * 60;
+          totalMinutesAll += diffMin;
+          const th = Math.floor(diffMin / 60);
+          const tm = diffMin % 60;
+          totalHoursStr = `${th}:${tm.toString().padStart(2, '0')}`;
+        }
+        workData.push([w.date, hours, totalHoursStr, w.note || '']);
+      });
+      const totalH = Math.floor(totalMinutesAll / 60);
+      const totalM = totalMinutesAll % 60;
+      workData.push(["Podsumowanie", "", `${totalH}:${totalM.toString().padStart(2, '0')}`, ""]);
       
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.setAttribute("download", `eksport_${type}_${new Date().toISOString().slice(0,10)}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      const wsWork = XLSX.utils.aoa_to_sheet(workData);
+      XLSX.utils.book_append_sheet(wb, wsWork, "Praca");
+
+      const extrasData = [["Data", "Nazwa dodatku", "Kwota", "Notatka"]];
+      const itemsExtras = allData['mmcars.extras'] || [];
+      const sortedExtras = [...itemsExtras].sort((a, b) => b.date.localeCompare(a.date));
+      
+      sortedExtras.forEach(e => {
+        let typeStr = (e.items || []).join(', ');
+        if (e.vehicle) typeStr += ` (${e.vehicle})`;
+        extrasData.push([e.date, typeStr, e.amount || 0, e.note || '']);
+      });
+      
+      const wsExtras = XLSX.utils.aoa_to_sheet(extrasData);
+      XLSX.utils.book_append_sheet(wb, wsExtras, "Dodatki");
+
+      XLSX.writeFile(wb, `eksport_${new Date().toISOString().slice(0,10)}.xlsx`);
     }
 
     init()
