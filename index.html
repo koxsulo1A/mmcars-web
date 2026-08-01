@@ -178,7 +178,7 @@
     function renderWork(el) {
       const items = allData['mmcars.work'] || []
       const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date))
-      let html = '<div class="card"><h2>📋 Godziny pracy</h2>'
+      let html = '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><h2>📋 Godziny pracy</h2><button class="btn btn-primary" style="padding:6px 10px;font-size:12px;" onclick="exportToExcel(\'work\')">Eksport (Excel)</button></div>'
       if (sorted.length) {
         html += '<div class="table-wrap"><table><thead><tr><th>Data</th><th>Od</th><th>Do</th><th>Notatka</th><th></th></tr></thead><tbody>'
         for (const w of sorted) {
@@ -230,7 +230,7 @@
     function renderExtras(el) {
       const items = allData['mmcars.extras'] || []
       const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date))
-      let html = '<div class="card"><h2>💸 Dodatki</h2>'
+      let html = '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><h2>💸 Dodatki</h2><button class="btn btn-primary" style="padding:6px 10px;font-size:12px;" onclick="exportToExcel(\'extras\')">Eksport (Excel)</button></div>'
       if (sorted.length) {
         html += '<div class="table-wrap"><table><thead><tr><th>Data</th><th>Kwota</th><th>Pojazd</th><th>Pozycje</th><th></th></tr></thead><tbody>'
         for (const e of sorted) {
@@ -399,6 +399,39 @@
     function g(id) { return (document.getElementById(id)?.value ?? '').trim() }
     function v(id, val) { const el = document.getElementById(id); if (el) el.value = val ?? '' }
     function today() { return new Date().toISOString().slice(0, 10) }
+
+    function exportToExcel(type) {
+      let csvContent = "\uFEFF"; // BOM
+      
+      if (type === 'work') {
+        const items = allData['mmcars.work'] || [];
+        const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
+        csvContent += "Data;Godziny;Notatka\n";
+        sorted.forEach(w => {
+          const hours = `${w.startTime} - ${w.endTime}`;
+          const note = w.note ? w.note.replace(/"/g, '""') : '';
+          csvContent += `"${w.date}";"${hours}";"${note}"\n`;
+        });
+      } else if (type === 'extras') {
+        const items = allData['mmcars.extras'] || [];
+        const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
+        csvContent += "Data;Typ dodatku;Kwota;Notatka\n";
+        sorted.forEach(e => {
+          let typeStr = (e.items || []).join(', ');
+          if (e.vehicle) typeStr += ` (${e.vehicle})`;
+          const note = e.note ? e.note.replace(/"/g, '""') : '';
+          csvContent += `"${e.date}";"${typeStr.replace(/"/g, '""')}";"${e.amount}";"${note}"\n`;
+        });
+      }
+      
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.setAttribute("download", `eksport_${type}_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
 
     init()
   </script>
