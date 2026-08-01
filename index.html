@@ -431,14 +431,14 @@
       const wsWork = XLSX.utils.aoa_to_sheet(workData);
       XLSX.utils.book_append_sheet(wb, wsWork, "Praca");
 
-      const extrasData = [["Data", "Nazwa dodatku", "Kwota", "Notatka"]];
+      const extrasData = [["Data", "Auto", "Nazwa dodatku", "Kwota", "Notatka"]];
       const itemsExtras = allData['mmcars.extras'] || [];
       const sortedExtras = [...itemsExtras].sort((a, b) => b.date.localeCompare(a.date));
       
       sortedExtras.forEach(e => {
         let typeStr = (e.items || []).join(', ');
-        if (e.vehicle) typeStr += ` (${e.vehicle})`;
-        extrasData.push([e.date, typeStr, e.amount || 0, e.note || '']);
+        let vehicle = e.vehicle || '';
+        extrasData.push([e.date, vehicle, typeStr, e.amount || 0, e.note || '']);
       });
       
       const wsExtras = XLSX.utils.aoa_to_sheet(extrasData);
